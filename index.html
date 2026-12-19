@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit Converter — Length, Weight &amp; Temperature</title>
+  <meta name="description" content="Convert length, weight and temperature units with live results, formulas, an all-units table and saved history. Built with plain HTML, CSS and JavaScript." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Unit <span>Converter</span></h1>
+      <p>Length, weight and temperature — type a value and the result updates live.</p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Conversion category">
+      <button type="button" class="tab-btn active" data-category="length" role="tab" aria-selected="true">Length</button>
+      <button type="button" class="tab-btn" data-category="weight" role="tab" aria-selected="false">Weight</button>
+      <button type="button" class="tab-btn" data-category="temperature" role="tab" aria-selected="false">Temperature</button>
+    </div>
+
+    <section class="card">
+      <div class="card-body">
+        <div class="converter-grid">
+          <div class="field">
+            <label for="amount">Value</label>
+            <input id="amount" type="text" inputmode="decimal" value="1" autocomplete="off" />
+            <label for="from-unit">From</label>
+            <select id="from-unit"></select>
+          </div>
+
+          <button type="button" id="swap-btn" class="swap-btn" title="Swap units" aria-label="Swap units">⇄</button>
+
+          <div class="field">
+            <label>Result</label>
+            <div id="result-value" class="result-value" aria-live="polite">—</div>
+            <label for="to-unit">To</label>
+            <select id="to-unit"></select>
+          </div>
+        </div>
+
+        <p id="error" class="error" role="alert" hidden></p>
+        <p id="result-line" class="result-line"></p>
+        <p id="formula" class="formula"></p>
+
+        <div class="actions">
+          <button type="button" id="copy-btn" class="btn btn-primary">Copy result</button>
+          <button type="button" id="save-btn" class="btn">Save conversion</button>
+          <button type="button" id="reset-btn" class="btn">Reset</button>
+        </div>
+        <p id="copy-note" class="copy-note" aria-live="polite"></p>
+
+        <h2 class="subhead">Common conversions</h2>
+        <div id="presets" class="chips"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-body">
+        <h2 id="all-units-title">In all length units</h2>
+        <p class="hint">Click any row to convert to that unit.</p>
+        <table class="units-table">
+          <thead>
+            <tr><th>Unit</th><th class="num">Value</th></tr>
+          </thead>
+          <tbody id="all-units-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-body">
+        <div class="history-head">
+          <h2>Saved conversions</h2>
+          <button type="button" id="clear-history-btn" class="btn btn-small">Clear history</button>
+        </div>
+        <p id="history-empty" class="hint">Nothing saved yet — convert something and press “Save conversion”.</p>
+        <ul id="history-list" class="history-list"></ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>How it works: length and weight convert through a base unit (metre / kilogram),
+      so every pair uses the same exact factors. Temperature uses the real formulas
+      (°F = °C × 9/5 + 32, K = °C + 273.15) and refuses values below absolute zero.
+      Saved conversions stay in your browser (localStorage).</p>
+      <p>Built by Mirza Zubair with HTML, CSS and JavaScript.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
